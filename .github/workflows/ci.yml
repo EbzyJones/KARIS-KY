@@ -149,6 +149,11 @@ jobs:
             --script scripts/pre-flight-checklist.sh \
             --lib escrow/src/lib.rs
 
+      - name: Validate threat model coverage
+        # Ensures docs/arch/threat-model.md § 3 covers every public entrypoint
+        # in escrow/src/contract.rs. Prevents silent gaps in threat analysis.
+        run: bash scripts/validate-threat-model-coverage.sh
+
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
